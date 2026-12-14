@@ -2,4 +2,18 @@ User-agent: *
 Allow: /
 Disallow: /syllabus/
 
+# Google-Extended: ALLOWED (decided 2026-12-14).
+# It does not affect Google Search or AI Overviews (those use Googlebot). It
+# controls whether Gemini may use these pages in its answers and for training.
+# For a local flight school, being named in Gemini answers is worth more than
+# keeping public marketing pages out of training.
+# Cloudflare's managed robots.txt (on for this zone) puts "Disallow: /" for
+# Google-Extended above this file. Google merges groups for the same crawler
+# and, when an Allow and a Disallow tie, the less restrictive one wins, so the
+# "Allow: /" below overrides it. The longer /syllabus/ rule still blocks the
+# syllabus. If the managed robots.txt is ever turned off, keep this group.
+User-agent: Google-Extended
+Allow: /
+Disallow: /syllabus/
+
 Sitemap: https://www.apischool.com/sitemap.xml
